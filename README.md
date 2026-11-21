@@ -9,12 +9,13 @@ A modernized fork of **Ramus**, a Java-based IDEF0 & DFD business-process modell
 | Русский | [README-RU.md](README-RU.md) |
 | English | this file, sections below the Russian summary |
 
-## Что в remaster / What's new
+## Чем remaster отличается от оригинала / How it differs from the original Ramus
 
-### v1.0 — новый интерфейс / fresh UI
+### Интерфейс / interface
 
-- **FlatLaf 3.8** — современный вид, светлая и тёмная темы; выбор темы
-  сохраняется между запусками (переключатель: *View → Switch light/dark theme*);
+- **FlatLaf 3.8** вместо системного L&F (Metal/Windows) — современный вид,
+  светлая и тёмная темы; выбор темы сохраняется между запусками
+  (*View → Switch light/dark theme*);
 - **Современные иконки**: весь набор перерисован в едином outline-стиле
   (SVG) и следует за темой — включая кнопки рабочих пространств;
 - **Палитра команд** `Ctrl+K` — быстрый переход к любому пункту меню;
@@ -24,15 +25,27 @@ A modernized fork of **Ramus**, a Java-based IDEF0 & DFD business-process modell
 - **Чёткие линии схем**: контуры элементов и стрелок — сплошные, рамка листа
   (АВТОР/ПРОЕКТ/ЗАМЕЧАНИЯ) — контрастная в обеих темах.
 
-### База / the base
+### База / base
 
-- **JDK 21** (оригинал — JDK 8) / modernized toolchain
-- **Обновлены зависимости**: POI 5.5, OpenPDF (вместо AGPL iText), JFreeChart 1.5, H2 2.5
-- **Совместимость с .rsf в обе стороны**:
-  - remaster открывает старые файлы, включая эпохи Ramus 1.x (отсутствующие плагины пропускаются с предупреждением в лог);
-  - файлы, сохранённые remaster, открываются в оригинальном приложении.
-- **Упаковка**: инсталляторы и портативные сборки для Windows, macOS и Linux через CI
-  (имена файлов — в таблице ниже / file names in the table below).
+| Область / area | Оригинал / original | Remaster |
+|---|---|---|
+| JDK | 8 | 21 (Temurin) |
+| Интерфейс / UI | системный L&F (Metal/Windows) | FlatLaf 3.8, светлая и тёмная темы |
+| H2 (встроенная БД .rsf) | 1.3.163 | 2.5.252 |
+| POI / PDF / JFreeChart | 3.13 / iText 5.5.7 (AGPL) / 1.0.19 | 5.5.1 / OpenPDF 2.2.2 (LGPL) / 1.5.6 |
+| Модули сборки / build modules | 28 (включая сервер, WebStart, izpack) | 18 — только локальный редактор |
+| Тесты формата .rsf / format tests | нет | round-trip на всех образцах + операции модели |
+
+- **Лицензия**: чистый GPLv3 — оригинал тянул AGPL iText, здесь OpenPDF (LGPL);
+  приложение можно распространять как GPLv3. / Pure GPLv3: the original pulled in
+  AGPL iText, replaced here with OpenPDF (LGPL).
+- **Совместимость с .rsf в обе стороны**: remaster открывает все файлы оригинала
+  2.x и старые файлы эпохи Ramus 1.x (отсутствующие плагины пропускаются с
+  предупреждением в лог); файлы, сохранённые remaster, открываются в
+  оригинальном приложении. / Bidirectional `.rsf` compatibility.
+- **Упаковка**: инсталляторы и портативные сборки для Windows, macOS и Linux,
+  каждая со своим Java-рантаймом (имена файлов — в таблице ниже /
+  file names in the table below).
 
 ![Light theme](docs/screenshots/main-light.png)
 *Светлая тема / Light theme*
